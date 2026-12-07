@@ -1,5 +1,7 @@
 # Intervals.icu MCP server: IcuSync
 
+[![IcuSync for Intervals.icu MCP connector on Glama](https://glama.ai/mcp/connectors/icu.icusync/intervals-icu/badges/score.svg)](https://glama.ai/mcp/connectors/icu.icusync/intervals-icu)
+
 A hosted MCP (Model Context Protocol) server for [Intervals.icu](https://intervals.icu). Connect your training data to **Claude, ChatGPT, Gemini, Grok** or any AI assistant with MCP connectors, with **OAuth sign-in on Intervals.icu's own page**. No install, no API key to paste, no self-hosting.
 
 **MCP URL:** `https://mcp.icusync.icu/mcp`
