@@ -1,87 +1,49 @@
-# IcuSync Claude Desktop Extension
+# Intervals.icu MCP server: IcuSync
 
-This repo contains the Claude Desktop Extension (MCPB) for IcuSync: a thin stdio-to-HTTP proxy (`proxy.js`) that relays MCP requests to the hosted IcuSync MCP server at `https://mcp.icusync.icu/mcp`. The tools and server logic themselves live in IcuSync's main (private) repository; this bundle just connects Claude Desktop to that remote server.
+A hosted MCP (Model Context Protocol) server for [Intervals.icu](https://intervals.icu). Connect your training data to **Claude, ChatGPT, Gemini, Grok** or any AI assistant with MCP connectors, with **OAuth sign-in on Intervals.icu's own page**. No install, no API key to paste, no self-hosting.
 
-**Website:** https://icusync.icu
-**Sign up:** https://icusync.icu/signup
-**Docs / more info:** https://icusync.icu/resources
+**MCP URL:** `https://mcp.icusync.icu/mcp`
 
-## Build
+[Website](https://icusync.icu) · [Sign up](https://icusync.icu/signup) · [All 35 tools](https://icusync.icu/tools) · [Support](https://icusync.icu/support)
 
-```bash
-zip -r icusync.mcpb manifest.json icon.png proxy.js
-```
+IcuSync is an approved app in Intervals.icu's official app directory (Settings, Apps).
 
-There's no local server to build; `proxy.js` is a self-contained relay with no dependencies.
+> This repository holds documentation only. IcuSync is a hosted service; the server code is not open source.
 
-## Privacy Policy
+## What your AI can do
 
-IcuSync's privacy policy is available at https://icusync.icu/privacy. It covers what data is collected via this extension (your IcuSync API token and the [intervals.icu](https://intervals.icu) training data it accesses), how it's used and stored, third-party sharing, data retention, and contact information.
+- **Read:** your profile and zones, activities with laps and intervals, fitness, fatigue and form (CTL, ATL, TSB), wellness, power and pace curves, best efforts, comparable efforts, pacing, climbs, training plans, gear and your workout library.
+- **Write:** build structured workouts and push them to your Intervals.icu calendar, which syncs them to Garmin, Coros, Wahoo, Suunto, Zwift, Amazfit and HUAWEI Health. Edit workouts, update activities, log wellness, update FTP and thresholds, and save coaching notes.
+- **Coaches:** invite a coach, who works with your data in their own AI assistant without an IcuSync account.
 
-## Intervals.icu Integration Status
+## Quick start
 
-IcuSync is listed as an approved application in the official [Intervals.icu](https://intervals.icu) app directory, visible to all Intervals.icu users under Settings > Apps. Inclusion in that directory requires compliance with Intervals.icu's API Terms and Conditions and is granted by Intervals.icu's founder, David Tinker, directly. This is not an unofficial wrapper of a third-party API: IcuSync is a sanctioned integration that has been reviewed and approved by the API owner.
+1. Have a free [Intervals.icu](https://intervals.icu) account with your device connected.
+2. [Sign up for IcuSync](https://icusync.icu/signup) and connect Intervals.icu (OAuth, one click).
+3. Add `https://mcp.icusync.icu/mcp` to your AI assistant:
+   - **Claude:** Settings, Plugins, add a custom connector, paste the URL, then sign in to IcuSync and click **Authorize**. Works on Claude's free plan.
+   - **ChatGPT:** add it under Plugins as a custom MCP server, set Authentication to OAuth, then **Authorize**.
+   - **Gemini:** in gemini.google.com, Settings, Connected Apps, add a custom app with the URL, then **Authorize**. Type `@IcuSync` in your prompt.
+   - **Grok:** add a custom connector at grok.com/connectors, then **Authorize**.
+   - **Claude Code:** `claude mcp add --transport http icusync https://mcp.icusync.icu/mcp`
+4. Start a new chat and ask: *"How is my fitness trending, and build me a threshold session for Thursday."*
 
-## Setup (End User)
+Guides: [Setting up Intervals.icu for the first time](https://icusync.icu/resources/setting-up-intervals-icu-for-the-first-time) · [Using IcuSync with Grok and ChatGPT](https://icusync.icu/resources/using-icusync-with-grok-and-chatgpt) · [Prompts and charts](https://icusync.icu/resources/prompts)
 
-**Prerequisites:**
-- An active IcuSync subscription (sign up at https://icusync.icu/signup if you don't have one)
-- Your [intervals.icu](https://intervals.icu) account connected in the IcuSync dashboard
+## Only use Garmin?
 
-**Get your API token:**
-1. Log in to your IcuSync dashboard: https://icusync.icu/dashboard
-2. Go to Account Settings → API Token
-3. Copy your token
+Connect Garmin Connect™ directly with official Garmin sign-in, no Intervals.icu account needed: [garmin-connect-mcp](https://github.com/tobstar6/garmin-connect-mcp).
 
-**Install:**
-1. Download `icusync.mcpb`
-2. Double-click the file
-3. Confirm installation in Claude Desktop
-4. Enter your `ICUSYNC_USER_TOKEN` when prompted
-5. Restart Claude Desktop
+## Good to know
 
-## Available Tools
+- **Your data:** with Intervals.icu, IcuSync doesn't store your training data; every request is answered live. [Details](https://icusync.icu/data).
+- **Strava-sourced activities** aren't available through the Intervals.icu API. Connect your device directly to Intervals.icu.
+- **Pricing:** $20 USD per year, everything included.
 
-24 tools total.
+## Claude Desktop extension (retired)
 
-**Read:**
-- **get_athlete_profile**: Retrieve athlete profile and training zones
-- **get_training_history**: Retrieve recent training activities and fitness data
-- **get_activity_detail**: Retrieve detailed lap-by-lap data for a specific activity, including its comment thread
-- **get_events**: Retrieve planned calendar events from the athlete's intervals.icu calendar
-- **get_fitness**: Retrieve CTL, ATL and TSB fitness metrics across a date range
-- **get_wellness**: Retrieve wellness data including HRV, sleep, resting heart rate and other daily wellness metrics
-- **get_best_efforts**: Retrieve best effort times and paces for key distances (400m, 1km, 5km, 10km, half marathon, marathon) from the pace curve
-- **get_power_curves**: Get the athlete's best power output curve for a given time period and sport (Ride or Run)
-- **get_climb_segments**: Detect sustained climb segments in an activity and compute VAM (vertical ascent rate) for each
-- **get_extended_metrics**: Retrieve advanced sensor metrics for a specific activity including running dynamics, core temperature, DFA alpha1, W' balance and blood glucose
-- **get_training_summary**: Aggregate training stats over a date range including total volume, TSS, calories by sport, zone distribution and week-by-week breakdown
-- **get_ride_power_patterns**: Analyse a Ride's power stream for coasting time (short vs long coasts) and repeated hard/easy burst patterns, common on technical MTB, cyclocross, gravel, or criterium terrain
-- **get_interval_intensity_stats**: Robust per-interval power or pace stats (median, interquartile range, coefficient of variation, and a ramp-trimmed settled mean) plus optional time-in-target-band, for interval sessions where the plain per-rep average is misleading
-- **get_grade_adjusted_pace**: Convert a run's actual hilly pace into flat-ground-equivalent effort (grade adjusted pace), using the same running-economy-of-grade model behind GAP on Strava, TrainingPeaks and Intervals.icu
-- **get_pacing_shape**: Classify how effort was distributed across a continuous run or ride (negative split, positive split, or even) using grade-adjusted pace or normalized power, not raw pace or a pre-race calculator
-- **get_comparable_efforts**: Find past activities with an interval effort matching a target duration and intensity, e.g. a 5-minute effort around 120% FTP, for longer-term programme reviews and progression tracking
-- **get_training_plan**: Read the periodization structure of the athlete's currently assigned intervals.icu training plan: name, duration in weeks, current week, target hours per week, and starting fitness. Read only
+This repository used to hold the IcuSync Claude Desktop extension (`.mcpb`). The MCP URL above replaces it and also works on web and mobile. If you still use the extension it keeps working, but we recommend removing it and adding the URL instead. The old files are in the [`desktop-extension-legacy`](../../tree/desktop-extension-legacy) branch.
 
-**Write:**
-- **push_workout**: Push planned workouts to your intervals.icu calendar
-- **edit_workout**: Edit an existing workout on your calendar
-- **delete_workout**: Delete a workout from your calendar
-- **push_wellness**: Write wellness data to intervals.icu: nutrition totals (kcal/macros), subjective scores (fatigue, soreness, mood, motivation, stress), weight, and daily notes
-- **update_activity**: Update a completed activity in intervals.icu: name, description, feel, perceived exertion, carbs ingested, gear, tags, and custom activity fields
-- **add_activity_comment**: Post a comment on a completed activity's comment thread in intervals.icu: coaching feedback, notes, or replies, separate from the single overwritable description field
-- **update_sport_settings**: Update an athlete's threshold values (FTP, threshold pace, LTHR, max HR, W') in intervals.icu for Run, Ride, or Swim
+---
 
-## Usage
-
-Once installed, just talk to Claude naturally: no special syntax needed. For example:
-
-- "What's my current fitness (CTL/ATL/TSB)?"
-- "Show me my last 5 rides and how they compare to my zones."
-- "Push a 60-minute Zone 2 run to my calendar for Saturday."
-- "How did I feel after yesterday's workout? Log that I felt strong and add 40g of carbs."
-- "Based on my recent power data, does my FTP look accurate?"
-
-Claude calls the IcuSync tools directly: reading training history, fitness metrics, wellness, and power/pace curves, and writing workouts, activity notes, and sport settings back to [intervals.icu](https://intervals.icu), without you needing to know the underlying tool names.
-
-For more details, see https://icusync.icu/resources.
+Made by Tobstar Pty Ltd, Melbourne, Australia. IcuSync is not affiliated with Intervals.icu beyond being an approved app in its directory.
