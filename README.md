@@ -15,7 +15,7 @@ IcuSync is an approved app in Intervals.icu's official app directory (Settings, 
 ## What your AI can do
 
 - **Read:** your profile and zones, activities with laps and intervals, fitness, fatigue and form (CTL, ATL, TSB), wellness, power and pace curves, best efforts, comparable efforts, pacing, climbs, training plans, gear and your workout library.
-- **Write:** build structured workouts and push them to your Intervals.icu calendar, which syncs them to Garmin, Coros, Wahoo, Suunto, Zwift, Amazfit and HUAWEI Health. Edit workouts, update activities, log wellness, update FTP and thresholds, and save coaching notes.
+- **Write:** build structured workouts and push them to your Intervals.icu calendar, which syncs them to Garmin, Coros, Wahoo, Suunto, Zwift, Amazfit and HUAWEI Health. Add A, B and C races, weekly targets per sport, training phases (base, build, peak, recovery) and sick, injured or holiday days. Edit workouts, update activities, log wellness, update FTP and thresholds, and save coaching notes.
 - **Coaches:** invite a coach, who works with your data in their own AI assistant without an IcuSync account.
 
 ## Quick start
@@ -38,9 +38,13 @@ Connect Garmin Connect™ directly with official Garmin sign-in, no Intervals.ic
 
 ## Good to know
 
+- **Running since March 2026**, with every update dated and explained in the [changelog](https://icusync.icu/changelog).
+- **Workout targets checked:** each work step is compared with what you've held for that duration in the last 90 days, and a target that looks too hard is flagged with a suggested range.
+- **How changes are approved:** every change goes through its own write tool, so your AI app asks before using it unless you've chosen to always allow it. Completed activities are never deleted.
 - **Your data:** with Intervals.icu, IcuSync doesn't store your training data; every request is answered live. [Details](https://icusync.icu/data).
-- **Strava-sourced activities** aren't available through the Intervals.icu API. Connect your device directly to Intervals.icu.
-- **Pricing:** $20 USD per year, everything included.
+- **Strava-sourced activities** are never sent to your AI: under Strava's terms, Intervals.icu doesn't pass Strava data to apps. Connect your device directly to Intervals.icu.
+- **Pricing:** $20 USD per year, everything included. Works with a free Intervals.icu account: no Supporter plan needed, for you or your coach.
+- **What IcuSync can't do:** [the full list](https://icusync.icu/tools#good-to-know), such as the submax fatigue test verdict, which only Intervals.icu gives.
 
 ## Claude Desktop extension (retired)
 
